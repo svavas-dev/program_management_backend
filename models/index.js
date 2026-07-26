@@ -6,7 +6,6 @@ const EnterpriseUser = require("./enterpriseuser");
 const Invitation = require("./invitation");
 const sequelize = require("../config/db");
 
-
 /* =========================================================
    Enterprise ↔ Program
 ========================================================= */
@@ -89,8 +88,8 @@ Invitation.belongsTo(Program, {
 
 /* =========================================================
    EnterpriseUser ↔ Invitation
+   (User who sent the invitation)
 ========================================================= */
-// The inviter (Moderator / Program Manager / etc.)
 
 EnterpriseUser.hasMany(Invitation, {
   foreignKey: "invitedBy",
@@ -102,10 +101,25 @@ Invitation.belongsTo(EnterpriseUser, {
   as: "invitedByUser",
 });
 
+/* =========================================================
+   EnterpriseUser ↔ Invitation
+   (User who accepted the invitation)
+========================================================= */
+
+EnterpriseUser.hasMany(Invitation, {
+  foreignKey: "iamUserId",
+  as: "acceptedInvitations",
+});
+
+Invitation.belongsTo(EnterpriseUser, {
+  foreignKey: "iamUserId",
+  as: "acceptedByUser",
+});
+
 module.exports = {
   Enterprise,
   Program,
   EnterpriseUser,
   Invitation,
-   sequelize,
+  sequelize,
 };

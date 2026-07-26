@@ -1,5 +1,6 @@
 const ProvisioningService = require("../services/provisioning.service");
 const AllocationService = require("../services/allocation.service");
+const enterpriseUserService = require("../services/enterpriseUser.service");
 
 /* =========================================================
    PROVISION ENTERPRISE
@@ -76,8 +77,40 @@ const allocatePrograms = async (req, res) => {
     });
   }
 };
+const getMyMemberships = async (req, res) => {
 
+  try {
+
+    const { id: iamUserId } = req.user;
+
+    const memberships =
+      await enterpriseUserService.getMyMemberships(
+        iamUserId
+      );
+
+    return res.status(200).json({
+
+      success: true,
+
+      memberships
+
+    });
+
+  } catch (err) {
+
+    return res.status(500).json({
+
+      success: false,
+
+      message: err.message
+
+    });
+
+  }
+
+};
 module.exports = {
   provisionEnterprise,
   allocatePrograms,
+  getMyMemberships
 };

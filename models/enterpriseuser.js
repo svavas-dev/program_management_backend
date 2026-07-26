@@ -17,7 +17,7 @@ const EnterpriseUser = sequelize.define(
 
     programId: {
       type: DataTypes.UUID,
-      allowNull: false
+      allowNull: true
     },
 
     iamUserId: {

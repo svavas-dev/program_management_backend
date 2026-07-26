@@ -10,6 +10,10 @@ const Invitation = sequelize.define(
       primaryKey: true
     },
 
+    /* =========================================================
+       ENTERPRISE CONTEXT
+    ========================================================= */
+
     enterpriseId: {
       type: DataTypes.UUID,
       allowNull: false
@@ -17,11 +21,25 @@ const Invitation = sequelize.define(
 
     programId: {
       type: DataTypes.UUID,
-      allowNull: false
+      allowNull: true
     },
+
+    /* =========================================================
+       INVITATION DETAILS
+    ========================================================= */
 
     invitedBy: {
       type: DataTypes.UUID,
+      allowNull: true
+    },
+
+    identityUserId: {
+      type: DataTypes.UUID,
+      allowNull: true
+    },
+
+    name: {
+      type: DataTypes.STRING,
       allowNull: false
     },
 
@@ -30,7 +48,7 @@ const Invitation = sequelize.define(
       allowNull: false
     },
 
-   role: {
+    role: {
       type: DataTypes.ENUM(
         "MODERATOR",
         "SCHOOL_MANAGEMENT",
@@ -43,7 +61,11 @@ const Invitation = sequelize.define(
         "FACULTY_MENTORS"
       ),
       allowNull: false
-    }, 
+    },
+
+    /* =========================================================
+       INVITATION TOKEN
+    ========================================================= */
 
     token: {
       type: DataTypes.STRING,
@@ -51,12 +73,16 @@ const Invitation = sequelize.define(
       unique: true
     },
 
+    /* =========================================================
+       STATUS
+    ========================================================= */
+
     status: {
       type: DataTypes.ENUM(
         "PENDING",
         "ACCEPTED",
         "EXPIRED",
-        "CANCELLED"
+        "REVOKED"
       ),
       defaultValue: "PENDING"
     },
@@ -67,7 +93,13 @@ const Invitation = sequelize.define(
     },
 
     acceptedAt: {
-      type: DataTypes.DATE
+      type: DataTypes.DATE,
+      allowNull: true
+    },
+
+    lastSentAt: {
+      type: DataTypes.DATE,
+      allowNull: true
     }
   },
   {

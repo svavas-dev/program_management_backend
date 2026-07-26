@@ -62,7 +62,7 @@ const Enterprise = sequelize.define(
         "MONTHLY",
         "QUARTERLY",
         "HALF_YEARLY",
-        "YEARLY"
+        "ANNUAL"
       ),
       allowNull: false
     },

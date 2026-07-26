@@ -18,7 +18,7 @@ const allocatePrograms = async (
 
         coordinatorEmail: account.coordinatorEmail,
 
-        allocatedSlots: account.allocatedSlots,
+      allocatedSlots: account.programSlots,
 
         status: "ACTIVE",
       },
