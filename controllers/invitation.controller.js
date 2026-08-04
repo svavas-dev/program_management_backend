@@ -1,7 +1,7 @@
 const sequelize = require("../config/db");
 
 const InvitationService = require("../services/invitationservice");
-const EnterpriseUserService = require("../services/enterpriseuser.service");
+const EnterpriseUserService = require("../services/enterpriseUser.service");
 
 /* =========================================================
    GET INVITATION BY TOKEN
